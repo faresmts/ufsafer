@@ -1,7 +1,7 @@
 services:
     laravel.test:
         build:
-            context: './vendor/laravel/sail/runtimes/8.4'
+            context: './docker/8.4'
             dockerfile: Dockerfile
             args:
                 WWWGROUP: '${WWWGROUP}'
@@ -35,7 +35,7 @@ services:
             POSTGRES_PASSWORD: '${DB_PASSWORD:-secret}'
         volumes:
             - 'sail-pgsql:/var/lib/postgresql/data'
-            - './vendor/laravel/sail/database/pgsql/create-testing-database.sql:/docker-entrypoint-initdb.d/10-create-testing-database.sql'
+            - './docker/pgsql/create-testing-database.sql:/docker-entrypoint-initdb.d/10-create-testing-database.sql'
         networks:
             - sail
         healthcheck:
@@ -64,6 +64,19 @@ services:
                 - ping
             retries: 3
             timeout: 5s
+    mosquitto:
+        image: eclipse-mosquitto:2
+        container_name: mqtt_broker
+        restart: unless-stopped
+        ports:
+            - "1883:1883" # Porta MQTT (Usada pelo ESP32 e Laravel)
+            - "9001:9001" # Porta WebSockets (Opcional)
+        volumes:
+            - ./docker/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf
+            - mosquitto_data:/mosquitto/data
+            - mosquitto_log:/mosquitto/log
+        networks:
+            - sail
 networks:
     sail:
         driver: bridge
@@ -71,4 +84,8 @@ volumes:
     sail-pgsql:
         driver: local
     sail-redis:
+        driver: local
+    mosquitto_data:
+        driver: local
+    mosquitto_log:
         driver: local

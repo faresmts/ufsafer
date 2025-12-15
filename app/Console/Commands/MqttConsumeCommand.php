@@ -46,7 +46,7 @@ class MqttConsumeCommand extends Command
         $topic = config('services.mqtt.topic');
         $mqtt->subscribe($topic, function (string $topic, string $message) {
             $message = json_decode($message, true, 512, JSON_THROW_ON_ERROR);
-            Alert::query()->create(['device_id' => $message['device_id']]);
+            Alert::query()->create(['device_id' => $message['id']]);
 
             $this->info("Received message on topic [{$topic}]: {$message}");
         }, 0);

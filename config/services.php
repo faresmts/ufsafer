@@ -46,6 +46,6 @@ return [
         'consumer_client_id' => env('MQTT_API_SUB_CLIENT_ID', 'laravel-mqtt-sub'),
         'server' => env('MQTT_API_SERVER', 'mosquitto'),
         'port' => env('MQTT_API_PORT', 1883),
-        'topic' => env('MQTT_API_TOPIC', 'main/test'),
+        'topic' => env('MQTT_API_TOPIC', 'univ/main/test'),
     ]
 ];

@@ -12,6 +12,7 @@ return new class extends Migration
         Schema::create('alerts', function (Blueprint $table) {
             $table->id();
             $table->foreignIdFor(Device::class);
+            $table->dateTime('resolved_at')->nullable();
             $table->timestamps();
         });
     }

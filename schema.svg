@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" style="background-color: #ffffff;">
+  <!-- Styles -->
+  <style>
+    .wire { stroke: #333; stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; }
+    .wire-red { stroke: #d32f2f; stroke-width: 3; fill: none; }
+    .wire-black { stroke: #000000; stroke-width: 3; fill: none; }
+    .component-body { fill: #f0f0f0; stroke: #333; stroke-width: 2; }
+    .pin { fill: #FFD700; stroke: #b8860b; stroke-width: 1; }
+    .text { font-family: Arial, sans-serif; font-size: 14px; fill: #333; }
+    .label { font-family: Arial, sans-serif; font-size: 12px; fill: #666; font-style: italic; }
+  </style>
+
+  <!-- Title -->
+  <text x="400" y="30" text-anchor="middle" font-size="20" font-weight="bold">Esquema Botão de Pânico IoT (ESP32-C3)</text>
+
+  <!-- Battery CR2032 -->
+  <g transform="translate(100, 250)">
+    <circle cx="0" cy="0" r="40" fill="#e0e0e0" stroke="#333" stroke-width="2"/>
+    <text x="0" y="5" text-anchor="middle" font-weight="bold">CR2032</text>
+    <text x="0" y="25" text-anchor="middle" font-size="10">3V</text>
+    <text x="-50" y="-10" font-size="18" fill="red">+</text>
+    <text x="-50" y="40" font-size="18">-</text>
+    <!-- Terminals -->
+    <circle cx="40" cy="-10" r="4" fill="red"/>
+    <circle cx="40" cy="10" r="4" fill="black"/>
+  </g>
+
+  <!-- ESP32-C3 SuperMini -->
+  <g transform="translate(450, 200)">
+    <rect x="0" y="0" width="120" height="180" rx="5" fill="#2c3e50" stroke="#333" stroke-width="2"/>
+    <text x="60" y="90" text-anchor="middle" fill="white" font-weight="bold">ESP32-C3</text>
+    <text x="60" y="110" text-anchor="middle" fill="white" font-size="10">SuperMini</text>
+    
+    <!-- Pins Left -->
+    <rect x="-10" y="20" width="10" height="10" class="pin"/> <text x="-25" y="30" class="text" text-anchor="end">3.3V</text>
+    <rect x="-10" y="40" width="10" height="10" class="pin"/> <text x="-25" y="50" class="text" text-anchor="end">GND</text>
+    <rect x="-10" y="140" width="10" height="10" class="pin"/> <text x="-25" y="150" class="text" text-anchor="end">GPIO 9</text>
+    
+    <!-- Pins Right -->
+    <rect x="120" y="20" width="10" height="10" class="pin"/> <text x="145" y="30" class="text">GND</text>
+    <rect x="120" y="60" width="10" height="10" class="pin"/> <text x="145" y="70" class="text">GPIO 8</text>
+  </g>
+
+  <!-- Capacitors (The Tank) -->
+  <g transform="translate(250, 180)">
+    <!-- Electrolytic -->
+    <rect x="0" y="0" width="30" height="60" fill="#add8e6" stroke="#333"/>
+    <line x1="0" y1="10" x2="30" y2="10" stroke="#333"/>
+    <text x="15" y="35" text-anchor="middle" font-size="10">100uF</text>
+    <text x="35" y="15" font-size="14">+</text>
+    <!-- Ceramic -->
+    <rect x="40" y="20" width="15" height="30" fill="#d2691e" stroke="#333"/>
+    <text x="47" y="65" text-anchor="middle" font-size="10">100nF</text>
+  </g>
+
+  <!-- Button -->
+  <g transform="translate(300, 450)">
+    <rect x="0" y="0" width="40" height="40" fill="#999" stroke="#333"/>
+    <circle cx="20" cy="20" r="10" fill="#333"/>
+    <text x="20" y="-10" text-anchor="middle" class="text">Botão (Pânico)</text>
+    <!-- Legs -->
+    <line x1="-10" y1="10" x2="0" y2="10" stroke="#333" stroke-width="2"/>
+    <line x1="-10" y1="30" x2="0" y2="30" stroke="#333" stroke-width="2"/>
+  </g>
+
+  <!-- LED and Resistor -->
+  <g transform="translate(650, 250)">
+    <!-- Resistor -->
+    <path d="M0,10 L10,10 L15,0 L25,20 L35,0 L45,20 L55,0 L60,10 L70,10" fill="none" stroke="#333" stroke-width="2"/>
+    <rect x="15" y="-5" width="40" height="10" fill="#f0e68c" opacity="0.5"/>
+    <text x="35" y="-15" text-anchor="middle" font-size="10">330Ω</text>
+    
+    <!-- LED -->
+    <g transform="translate(70, 0)">
+        <path d="M10,10 L30,0 L30,20 Z" fill="#ff0000" stroke="#333"/> <!-- Triangle -->
+        <line x1="30" y1="0" x2="30" y2="20" stroke="#333" stroke-width="2"/> <!-- Bar -->
+        <line x1="0" y1="10" x2="10" y2="10" stroke="#333" stroke-width="2"/> <!-- Lead In -->
+        <line x1="30" y1="10" x2="40" y2="10" stroke="#333" stroke-width="2"/> <!-- Lead Out -->
+        <!-- Arrows -->
+        <line x1="20" y1="-5" x2="30" y2="-15" stroke="#333" stroke-width="1"/>
+        <line x1="25" y1="-2" x2="35" y2="-12" stroke="#333" stroke-width="1"/>
+    </g>
+  </g>
+
+  <!-- WIRING -->
+  
+  <!-- Positive Rail (Red) -->
+  <path d="M140,240 L265,240 L265,180" class="wire-red"/> <!-- Bat to Cap + -->
+  <path d="M295,235 L440,235" class="wire-red"/> <!-- Cap + to ESP 3.3V (Pin adjusted visual) -->
+  
+  <!-- Negative Rail (Black) -->
+  <path d="M140,260 L265,260 L265,300" class="wire-black"/> <!-- Bat to Cap - zone -->
+  <path d="M265,240 L265,260" stroke="none"/> <!-- Logic spacer -->
+  
+  <!-- Ground Connections -->
+  <path d="M265,260 L440,260" class="wire-black"/> <!-- To ESP GND left -->
+  <path d="M570,240 L570,350 L760,350 L760,260" class="wire-black"/> <!-- ESP GND Right to LED GND -->
+  
+  <!-- Button Wiring -->
+  <path d="M440,340 L340,340 L340,450" class="wire"/> <!-- GPIO 9 to Button Pin 1 -->
+  <path d="M290,460 L265,460 L265,260" class="wire-black"/> <!-- Button Pin 2 to GND Rail -->
+
+  <!-- LED Wiring -->
+  <path d="M570,280 L650,280" class="wire"/> <!-- GPIO 8 to Resistor -->
+
+</svg>
